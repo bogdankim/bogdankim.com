@@ -1,5 +1,4 @@
 // Local preview at http://localhost:4321. Rebuilds when something in src/ or public/ changes.
-// The visitor counter runs from memory here, so nothing touches the real one.
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { watch } from "node:fs";
@@ -16,13 +15,8 @@ build();
 let timer;
 for (const dir of ["src", "public"]) watch(join(root, dir), { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(build, 100); });
 
-let count = 41;
 createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-  if (path === "/api/visitors") {
-    if (request.method === "POST") count++;
-    return response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ count }));
-  }
   const name = path === "/" ? "/index.html" : extname(path) ? path : `${path}.html`;
   try {
     const data = await readFile(join(root, "dist", normalize(name)));

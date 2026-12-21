@@ -25,6 +25,9 @@ const picture = (name, attrs) => `<picture>
   <img src="{{img:${name}.webp}}" ${attrs}>
 </picture>`;
 
+// Everyone is the millionth visitor. Each drum holds the digit before the rollover and the one after.
+const drums = [..."0999999"].map((digit, i) => `<span class="drum"><span>${digit}\n${"1000000"[i]}</span></span>`).join("");
+
 const copy = (text, label) => `<button class="button" type="button" data-copy="${text}" aria-label="${label}" aria-live="polite" hidden>Copy</button>`;
 
 const cone = (id) => `<svg width="44" height="51" viewBox="0 0 44 51" aria-hidden="true"><linearGradient id="${id}"><stop stop-color="#e8621c"/><stop offset=".4" stop-color="#ff8a3c"/><stop offset="1" stop-color="#b8420e"/></linearGradient><path fill="url(#${id})" d="M19 1h6l11 44H8zM2 45h40q2 0 2 2v4H0v-4q0-2 2-2z"/><path fill="#fff" d="M15.5 15h13l3.1 12H12.4z"/></svg>`;
@@ -274,7 +277,7 @@ ${position < 0 ? '<meta name="robots" content="noindex">' : `<link rel="canonica
           ${news.map(([date, label, text, href]) => `<li><time datetime="${date}">${label}</time> <a href="${href}">${text}</a></li>`).join("\n")}
         </ul>
       </div>
-      <div class="visitors">Visitors <div class="odometer" role="img" aria-label="Loading"></div></div>
+      <div class="visitors">Congratulations!<br>You are visitor <div class="odometer" role="img" aria-label="1,000,000">${drums}</div></div>
       <div class="badges">
         <a class="badge encore" href="${GITHUB}/encore"><b aria-hidden="true">e</b><span>Get<br>encore</span></a>
         <a class="badge html" href="https://validator.w3.org/nu/?doc=${encodeURIComponent(url)}"><b aria-hidden="true">&lt;/&gt;</b><span>Valid<br>HTML</span></a>

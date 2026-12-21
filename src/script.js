@@ -13,32 +13,16 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   };
 }
 
-const visitors = document.querySelector(".visitors");
-
-async function showVisitors() {
-  try {
-    // Each browser counts once. After that it only reads the number.
-    const counted = localStorage.getItem("counted");
-    const response = await fetch("/api/visitors", { method: counted ? "GET" : "POST" });
-    if (!response.ok) throw new Error(response.status);
-    const { count } = await response.json();
-    localStorage.setItem("counted", "1");
-
-    const odometer = visitors.querySelector(".odometer");
-    odometer.setAttribute("aria-label", count.toLocaleString("en-CA"));
-    odometer.innerHTML = [...String(count).padStart(6, "0")]
-      .map(() => '<span class="drum"><span>0\n1\n2\n3\n4\n5\n6\n7\n8\n9</span></span>')
-      .join("");
-    visitors.classList.add("on");
-    odometer.offsetHeight;
-    [...String(count).padStart(6, "0")].forEach((digit, i) => {
-      odometer.children[i].firstChild.style.transform = `translateY(${-28 * digit}px)`;
-    });
-  } catch {
-    visitors.remove();
-  }
+// The counter sits at 0999999 and rolls over once it's on screen. Once per visit, so it doesn't repeat on every page.
+const odometer = document.querySelector(".odometer");
+if (!sessionStorage.getItem("counted")) {
+  odometer.classList.add("waiting");
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    setTimeout(() => {
+      odometer.classList.remove("waiting");
+      sessionStorage.setItem("counted", "1");
+    }, 1200);
+  }, { threshold: 1 }).observe(odometer);
 }
-
-// Pages can load ahead of a click, so wait until this one is really opened.
-if (document.prerendering) document.addEventListener("prerenderingchange", showVisitors, { once: true });
-else showVisitors();
