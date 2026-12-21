@@ -64,7 +64,7 @@ const index = {
       <thead><tr><th class="title" colspan="2" scope="colgroup">Bogdan Kim</th></tr></thead>
       <tbody>
         <tr><th scope="row">Lives in</th><td>Toronto, Ontario</td></tr>
-        <tr><th scope="row">Loves</th><td>UI/UX design</td></tr>
+        <tr><th scope="row">Loves</th><td>Slow cars and UI/UX design</td></tr>
         <tr><th scope="row">Dislikes</th><td>Slow apps and cramped screens</td></tr>
         <tr><th scope="row">Speaks</th><td>English, Russian, learning Spanish</td></tr>
         <tr><th scope="row">Drives</th><td>2017 Mazda 3 GT</td></tr>
