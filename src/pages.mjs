@@ -98,6 +98,15 @@ const index = {
   </div>
 </section>
 
+<div class="ad">
+  <p class="note">Advertisement</p>
+  <div class="offer">
+    <p class="pitch">Did your AI agent gain consciousness and start blackmailing you?</p>
+    <p class="call">Call us! <span>1-800-555-0199</span></p>
+    <p class="firm">Pull, Plug &amp; Partners, attorneys at law</p>
+  </div>
+</div>
+
 <section id="projects">
   <h2 class="bar">Projects</h2>
   <h3 class="name"><a href="${GITHUB}/encore">encore</a>
