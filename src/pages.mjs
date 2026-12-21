@@ -117,6 +117,7 @@ const index = {
   </h3>
   <p>A music player for the terminal that plays Apple Music on a Mac.</p>
   <p>Apple Music is slow, and its search is annoying. I wanted a really fast way to find a song using just my keyboard, so I made encore. I still use it every day, and I can find whatever I want in seconds.</p>
+  <p>It has Vim bindings, so <kbd>j</kbd> and <kbd>k</kbd> move, <kbd>gg</kbd> jumps to the top and <kbd>/</kbd> filters a list. You can change any of them.</p>
   <figure class="shot">
     <picture>
       <source media="(max-width: 759px)" srcset="{{img:encore-search-narrow.avif}}" type="image/avif" width="1147" height="764">
