@@ -72,7 +72,6 @@ const index = {
 
 <section>
   <h2 class="bar">Spot the mistake</h2>
-  <p>This is the kind of thing I notice and fix.</p>
   <div class="compare">
     <figure>
       <h3>Before</h3>
