@@ -184,7 +184,7 @@ const garage = {
   <h2 class="bar">Outside work</h2>
   <table class="grid hobbies">
     <tbody>
-      <tr><th scope="row">Muay Thai</th><td>Twice a week, in the fundamentals class</td></tr>
+      <tr><th scope="row">Muay Thai</th><td>Twice a week</td></tr>
       <tr><th scope="row">Guitar</th><td>Learning to improvise</td></tr>
       <tr><th scope="row">Coffee</th><td>Coffee nerd. I make pour-over in a V60.</td></tr>
       <tr><th scope="row">Fitness</th><td>Addicted to the gym and nutrition</td></tr>
